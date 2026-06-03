@@ -1,0 +1,10 @@
+version: v2
+
+managed:
+  enabled: false
+
+plugins:
+  - remote: buf.build/protocolbuffers/python
+    out: src
+  - remote: buf.build/grpc/python
+    out: src

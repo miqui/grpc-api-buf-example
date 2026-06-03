@@ -1,0 +1,19 @@
+[project]
+name = "grpc-api-buf-example"
+version = "0.1.0"
+description = "Hello-world scoped gRPC API in Python using Buf"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "grpcio>=1.71.0",
+  "protobuf>=5.29.0",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

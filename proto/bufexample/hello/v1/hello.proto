@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package bufexample.hello.v1;
+
+// Minimal unary hello-world service for Buf + Python demo generation.
+service HelloService {
+  rpc SayHello(SayHelloRequest) returns (SayHelloResponse);
+}
+
+message SayHelloRequest {
+  // Name to greet, e.g. "Alice".
+  string name = 1;
+}
+
+message SayHelloResponse {
+  // Fully rendered greeting, e.g. "Hello, Alice!".
+  string message = 1;
+}

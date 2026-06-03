@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Set up Buf
+        uses: bufbuild/buf-setup-action@v1
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      - name: Lint protobuf
+        run: buf lint
+
+      - name: Generate protobuf code
+        run: buf generate
+
+      - name: Verify generated code is committed
+        run: git diff --exit-code
+
+      - name: Run tests
+        run: uv run -- pytest
